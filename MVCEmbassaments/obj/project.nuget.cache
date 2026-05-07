@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "IQvHU98rMxc=",
+  "success": true,
+  "projectFilePath": "/home/jose/DAW/pantans-CanoXploit/MVCEmbassaments/MVCEmbassaments.csproj",
+  "expectedPackageFiles": [
+    "/home/jose/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.25/microsoft.aspnetcore.app.ref.8.0.25.nupkg.sha512",
+    "/home/jose/.nuget/packages/microsoft.netcore.app.host.linux-x64/8.0.25/microsoft.netcore.app.host.linux-x64.8.0.25.nupkg.sha512"
+  ],
+  "logs": []
+}

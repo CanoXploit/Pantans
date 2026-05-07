@@ -1,0 +1,12 @@
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.GeneratedMSBuildEditorConfig.editorconfig
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.AssemblyInfoInputs.cache
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.AssemblyInfo.cs
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.csproj.CoreCompileInputs.cache
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.sourcelink.json
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/bin/Debug/net8.0/EmbassamentClassLib.deps.json
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/bin/Debug/net8.0/EmbassamentClassLib.dll
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/bin/Debug/net8.0/EmbassamentClassLib.pdb
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.dll
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/refint/EmbassamentClassLib.dll
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/EmbassamentClassLib.pdb
+/home/jose/DAW/pantans-CanoXploit/EmbassamentClassLib/obj/Debug/net8.0/ref/EmbassamentClassLib.dll
