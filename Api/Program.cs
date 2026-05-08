@@ -96,4 +96,57 @@ app.MapGet("/dades/{Id}",(int Id) =>
     return Results.Ok(DadesEmbassament);   
 });
 
+//Endpoint3, calcular el totalvolum d'aigua i el percentatge del volum embassat
+app.MapGet("/dashboard", () =>
+{
+    double totalVolum = 0;
+    double sumaPercentatges = 0;
+    int totalPercentatges = 0;
+
+    using (NpgsqlConnection conn = new(connectionstring))
+    {
+        conn.Open();
+
+        using (NpgsqlCommand comanda = new(
+            "select volum_embassat, percentatge_volum_embassat from \"Medicions\"",
+            conn))
+        {
+            using (var reader = comanda.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    if (!reader.IsDBNull(reader.GetOrdinal("volum_embassat")))
+                    {
+                        totalVolum += reader.GetDouble(
+                            reader.GetOrdinal("volum_embassat")
+                        );
+                    }
+
+                    if (!reader.IsDBNull(reader.GetOrdinal("percentatge_volum_embassat")))
+                    {
+                        sumaPercentatges += reader.GetDouble(
+                            reader.GetOrdinal("percentatge_volum_embassat")
+                        );
+
+                        totalPercentatges++;
+                    }
+                }
+            }
+        }
+    }
+
+    double percentatgeMitja = 0;
+
+    if (totalPercentatges > 0)
+    {
+        percentatgeMitja = sumaPercentatges / totalPercentatges;
+    }
+
+    return Results.Ok(new
+    {
+        totalVolum,
+        percentatgeMitja
+    });
+});
+
 app.Run();

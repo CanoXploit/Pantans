@@ -5,20 +5,6 @@ using System.Globalization;
 
 namespace Implementacio;
 
-//Entitat Embassament
-//Representa un embassament
-public class Embassament
-{
-    [Key] //clau primaria
-    public int id{get;set;}
-
-    //nom unic de l'embassament
-    public required string estacio{get;set;}
-
-    //relacio 1:N, un embassament te moltes medicions
-    public List<Medicio> Medicions {get;set;} = new();
-}
-
 //Entitat Medicio
 //Representa una medicio d'un embas
 public class Medicio
@@ -38,7 +24,7 @@ public class Medicio
     public int EmbassamentId {get;set;}
 
     //navegacio
-    public Embassament? Embassament {get;set;}
+    public Embassament Embassament {get;set;} = default!;
 
     //id original del csv (per evitar duplicats)
     public string CsvId { get; set; } = null!;
@@ -89,9 +75,11 @@ class Program
         var lineas = File.ReadAllLines("../datos.csv");
 
         //cache en memoria dels ids inserits
-        var csvIdsExistentes = db.Medicions
-        .Select(m => m.CsvId)
-        .ToHashSet();
+        var csvIdsExistentes = 
+            db
+            .Medicions
+            .Select(m => m.CsvId)
+            .ToHashSet();
 
         //llegeix el csv i salta la primera linia del encapçalament
         foreach (var linea in lineas.Skip(1))
@@ -99,7 +87,7 @@ class Program
             var c = linea.Split(',');
 
             //id unic del csv
-            var csvId = c[5]; 
+            var csvId = c[5];
 
             //si existeix es salta per evitar duplicats
             if (csvIdsExistentes.Contains(csvId))
@@ -109,7 +97,7 @@ class Program
 
             //parseja nomes els numeros pel percentatge
             double? porcentaje = double.TryParse(c[0], NumberStyles.Any, CultureInfo.InvariantCulture, out var p) ? p : null;
-           
+
             //parseig de data
             DateTime fecha;
             if (!DateTime.TryParse(c[1], CultureInfo.InvariantCulture, DateTimeStyles.None, out fecha))
@@ -124,20 +112,7 @@ class Program
             var nombreEmbalse = c[3].Trim();
             double? nivel = double.TryParse(c[4], NumberStyles.Any, CultureInfo.InvariantCulture, out var n) ? n : null;
 
-            //busquem si l'embassament existeix
-            var embalse = db.Embassaments.FirstOrDefault(e => e.estacio == nombreEmbalse);
-
-            //si no existeix el creem
-            if (embalse == null)
-            {
-                embalse = new Embassament
-                {
-                    estacio = nombreEmbalse
-                };
-
-                db.Embassaments.Add(embalse);
-                db.SaveChanges();
-            }
+            var embalse = BuscaOcreaEmbalse(db, nombreEmbalse);
 
             //Creem la medicio
             var medicion = new Medicio
@@ -150,11 +125,33 @@ class Program
                 CsvId = csvId
             };
             db.Medicions.Add(medicion);
+            db.SaveChanges();
+            
             csvIdsExistentes.Add(csvId);
         }
 
-        db.SaveChanges();
+        
 
         Console.WriteLine("Importación completada ");
+    }
+
+    private static Embassament BuscaOcreaEmbalse(EmbassamentConquesCtx db, string nombreEmbalse)
+    {
+        //busquem si l'embassament existeix
+        var embalse = db.Embassaments.FirstOrDefault(e => e.estacio == nombreEmbalse);
+
+        //si no existeix el creem
+        if (embalse == null)
+        {
+            embalse = new Embassament
+            {
+                estacio = nombreEmbalse
+            };
+
+            db.Embassaments.Add(embalse);
+            db.SaveChanges();
+        }
+
+        return embalse;
     }
 }

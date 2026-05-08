@@ -1,0 +1,24 @@
+@model MVCEmbassaments.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<hr />
+
+<div>
+    <h3>Total volum d'aigua</h3>
+    <p>@Model.TotalVolum</p>
+</div>
+
+<div>
+    <h3>% Percentatge volum embassat</h3>
+    <p>@Model.PercentatgeMitja %</p>
+</div>
+
+<div>
+    <a asp-controller="Estacions" asp-action="Index">
+        Anar al llistat d'estacions
+    </a>
+</div>
