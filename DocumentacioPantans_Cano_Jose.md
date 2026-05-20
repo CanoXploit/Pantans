@@ -1564,7 +1564,7 @@ Now listening on: http://0.0.0.0:5000
 ```
 
 ![Execució MVC](CapturesDePantalla/AWS/execucioMVC.png)
-
+ 
 ---
 
 # 8. Funcionament final
