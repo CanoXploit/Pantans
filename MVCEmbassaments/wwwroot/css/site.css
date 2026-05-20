@@ -1,22 +1,592 @@
-html {
-  font-size: 14px;
+/* ============================================================
+   SISTEMA D'EMBASSAMENTS — Full Design System
+   Aesthetic: Deep Water / Environmental Data / Catalan Landscape
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --water-deepest:  #051B2C;
+  --water-deep:     #0A2E45;
+  --water-mid:      #0E4166;
+  --water-surface:  #1160A0;
+  --water-light:    #3A8CC9;
+  --water-foam:     #89C4E8;
+  --water-mist:     #D0EBF7;
+  --water-air:      #EEF7FC;
+
+  --sand:           #E8DCC8;
+  --earth:          #B89E7A;
+  --stone:          #6E7A82;
+  --moss:           #3D6B55;
+
+  --accent-gold:    #E4A E44;
+  --accent-warn:    #D4810A;
+  --text-on-dark:   rgba(208, 235, 247, 0.92);
+  --text-muted:     rgba(137, 196, 232, 0.65);
+
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  20px;
+  --radius-xl:  32px;
+
+  --shadow-card:    0 4px 24px rgba(5, 27, 44, 0.18), 0 1px 4px rgba(5,27,44,0.10);
+  --shadow-deep:    0 12px 48px rgba(5, 27, 44, 0.35);
+  --shadow-glow:    0 0 32px rgba(58, 140, 201, 0.18);
+
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
-}
+html { scroll-behavior: smooth; }
 
 body {
-  margin-bottom: 60px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--water-deepest);
+  background-color: var(--water-air);
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(17, 96, 160, 0.08) 0%, transparent 70%);
+  display: flex;
+  flex-direction: column;
 }
+
+main {
+  flex: 1;
+}
+
+/* ── Navbar ──────────────────────────────────────────────── */
+.navbar {
+  background: var(--water-deepest) !important;
+  border-bottom: 1px solid rgba(58, 140, 201, 0.2);
+  padding: 0.85rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--water-foam) !important;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.navbar-brand::before {
+  content: '◈';
+  color: var(--water-light);
+  font-size: 1rem;
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--water-foam) !important;
+  background: rgba(58, 140, 201, 0.12);
+}
+
+/* ── Page Layout ─────────────────────────────────────────── */
+.page-wrapper {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ── Page Headers ────────────────────────────────────────── */
+.page-header {
+  margin-bottom: 2.5rem;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--water-deep);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.page-subtitle {
+  font-size: 1rem;
+  color: var(--stone);
+  font-weight: 300;
+}
+
+/* ── Cards ───────────────────────────────────────────────── */
+.card {
+  background: #fff;
+  border: 1px solid rgba(17, 96, 160, 0.1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition), transform var(--transition);
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-deep);
+  transform: translateY(-2px);
+}
+
+.card-body {
+  padding: 1.75rem;
+}
+
+/* ── Stat Cards (Dashboard) ──────────────────────────────── */
+.stat-card {
+  background: linear-gradient(135deg, var(--water-deep) 0%, var(--water-mid) 100%);
+  border: 1px solid rgba(58, 140, 201, 0.25);
+  border-radius: var(--radius-lg);
+  padding: 2rem 2rem 1.75rem;
+  box-shadow: var(--shadow-deep);
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  right: -30px;
+  width: 120px;
+  height: 120px;
+  background: rgba(58, 140, 201, 0.1);
+  border-radius: 50%;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 40px;
+  width: 80px;
+  height: 80px;
+  background: rgba(137, 196, 232, 0.07);
+  border-radius: 50%;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(5, 27, 44, 0.45);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--water-foam);
+  opacity: 0.75;
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stat-label::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--water-light);
+  border-radius: 50%;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.stat-unit {
+  font-size: 1rem;
+  color: var(--water-foam);
+  opacity: 0.7;
+  margin-left: 0.25rem;
+}
+
+/* ── Station Cards (List) ────────────────────────────────── */
+.carta-estacio {
+  border-left: 3px solid var(--water-surface);
+  border-radius: var(--radius-md) !important;
+  background: #fff;
+  transition: all var(--transition);
+  position: relative;
+}
+
+.carta-estacio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(17,96,160,0.03) 0%, transparent 60%);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.carta-estacio:hover {
+  border-left-color: var(--water-light);
+  box-shadow: 0 8px 32px rgba(17, 96, 160, 0.15);
+  transform: translateY(-2px) translateX(2px);
+}
+
+.station-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--water-deep);
+  margin-bottom: 1rem;
+  line-height: 1.3;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+.btn {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1.4rem;
+  transition: all var(--transition);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.btn-primary {
+  background: var(--water-surface);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(17, 96, 160, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--water-mid);
+  box-shadow: 0 4px 20px rgba(17, 96, 160, 0.45);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--water-surface);
+  border: 1.5px solid rgba(17, 96, 160, 0.35);
+}
+
+.btn-secondary:hover {
+  background: rgba(17, 96, 160, 0.06);
+  border-color: var(--water-surface);
+  color: var(--water-deep);
+}
+
+.btn-dark {
+  background: var(--water-deepest);
+  color: var(--water-foam);
+  box-shadow: 0 2px 12px rgba(5, 27, 44, 0.35);
+}
+
+.btn-dark:hover {
+  background: var(--water-deep);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(5, 27, 44, 0.5);
+  transform: translateY(-1px);
+}
+
+.btn-sm {
+  font-size: 0.8rem;
+  padding: 0.45rem 1rem;
+}
+
+/* ── Current State Block ─────────────────────────────────── */
+.bloc-actual {
+  background: linear-gradient(135deg, var(--water-deepest) 0%, var(--water-deep) 55%, #0d3a58 100%);
+  border: 1px solid rgba(58, 140, 201, 0.2);
+  border-radius: var(--radius-lg) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.bloc-actual::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--water-light), var(--water-foam), transparent);
+}
+
+.bloc-actual .card-body {
+  padding: 2rem 2rem 1.75rem;
+}
+
+.bloc-actual h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--water-foam);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Info Boxes (Detail) ─────────────────────────────────── */
+.requadre-info {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(137, 196, 232, 0.2);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  transition: background var(--transition);
+}
+
+.requadre-info:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.requadre-info strong {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--water-foam);
+  opacity: 0.6;
+  margin-bottom: 0.4rem;
+}
+
+.requadre-info p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Table ───────────────────────────────────────────────── */
+.taula-historic {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  border: 1px solid rgba(17,96,160,0.1);
+}
+
+.taula-historic thead {
+  background: var(--water-deep);
+}
+
+.taula-historic thead th {
+  color: var(--water-foam);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 1rem 1.25rem;
+  border: none;
+  white-space: nowrap;
+}
+
+.taula-historic tbody tr {
+  transition: background var(--transition);
+  border-bottom: 1px solid rgba(17,96,160,0.06);
+}
+
+.taula-historic tbody tr:hover {
+  background: rgba(17, 96, 160, 0.04);
+}
+
+.taula-historic tbody tr:last-child {
+  border-bottom: none;
+}
+
+.taula-historic tbody td {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--water-deep);
+  border: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.taula-historic tbody td:first-child {
+  color: var(--stone);
+  font-size: 0.85rem;
+}
+
+/* ── Home Cards ──────────────────────────────────────────── */
+.caixa-home {
+  border-radius: var(--radius-xl) !important;
+  overflow: hidden;
+  border: none !important;
+  box-shadow: var(--shadow-deep) !important;
+  min-height: 260px;
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.caixa-home:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 64px rgba(5, 27, 44, 0.35) !important;
+}
+
+.caixa-home.home-dashboard {
+  background: linear-gradient(145deg, var(--water-deep) 0%, var(--water-surface) 60%, var(--water-light) 100%);
+}
+
+.caixa-home.home-estacions {
+  background: linear-gradient(145deg, var(--water-deepest) 0%, var(--water-deep) 50%, #1a4a6e 100%);
+}
+
+.caixa-home .card-body {
+  padding: 2.5rem 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.caixa-home h4 {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.caixa-home p {
+  color: rgba(208, 235, 247, 0.75);
+  font-size: 0.95rem;
+  flex-grow: 1;
+  padding-top: 0.4rem;
+}
+
+/* ── Section Headers ─────────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--water-deep);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(17, 96, 160, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-title::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1.3em;
+  background: linear-gradient(to bottom, var(--water-light), var(--water-surface));
+  border-radius: 2px;
+}
+
+/* ── Back Link ───────────────────────────────────────────── */
+.back-link-wrapper {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(17, 96, 160, 0.1);
+}
+
+/* ── Hero (Home) ─────────────────────────────────────────── */
+.home-hero {
+  text-align: center;
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.home-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--water-deep);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+
+.home-hero p {
+  font-size: 1.1rem;
+  color: var(--stone);
+  max-width: 480px;
+  margin: 0 auto;
+  font-weight: 300;
+  line-height: 1.7;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(17,96,160,0.08);
+  color: var(--water-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 100px;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(17,96,160,0.15);
+}
+
+/* ── Percentage Bar ──────────────────────────────────────── */
+.pct-bar-wrapper {
+  margin-top: 0.5rem;
+}
+
+.pct-bar-bg {
+  height: 4px;
+  background: rgba(137, 196, 232, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.pct-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--water-foam), var(--water-light));
+  border-radius: 2px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Footer Separator ────────────────────────────────────── */
+.site-footer {
+  background: var(--water-deepest);
+  color: var(--text-muted);
+  text-align: center;
+  font-size: 0.8rem;
+  padding: 1.25rem;
+  margin-top: auto;
+  letter-spacing: 0.05em;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .page-wrapper { padding: 1.5rem 1rem 3rem; }
+  .stat-card { padding: 1.5rem; }
+  .caixa-home { min-height: 220px; }
+  .home-hero h1 { font-size: 2.2rem; }
+}
+
+/* ── Bootstrap Overrides ─────────────────────────────────── */
+.container { max-width: 1160px; }
+.row { --bs-gutter-x: 1.5rem; --bs-gutter-y: 0; }

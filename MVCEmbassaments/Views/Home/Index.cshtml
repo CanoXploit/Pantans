@@ -1,21 +1,57 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Inici";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Benvingut</h1>
+<div class="page-wrapper">
+
+    <div class="home-hero">
+        <span class="hero-badge">Catalunya · Dades hidrològiques</span>
+        <h1>Sistema d'Embassaments</h1>
+        <p>Consulta informació actualitzada sobre l'estat dels embassaments de Catalunya.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card caixa-home home-dashboard">
+                <div class="card-body">
+                    <div>
+                        <p>Dades generals</p>
+                        <h4>Dashboard</h4>
+                    </div>
+                    <div>
+                        <p>Volums totals, percentatges mitjans i resum de l'estat actual dels embassaments.</p>
+                        <a asp-controller="Dashboard"
+                           asp-action="Index"
+                           class="btn btn-primary mt-3"
+                           style="background:rgba(255,255,255,0.18);border:1.5px solid rgba(255,255,255,0.35);color:#fff;backdrop-filter:blur(4px);">
+                            Obrir dashboard →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card caixa-home home-estacions">
+                <div class="card-body">
+                    <div>
+                        <p>Llista completa</p>
+                        <h4>Estacions</h4>
+                    </div>
+                    <div>
+                        <p>Explora totes les estacions disponibles i consulta el seu historial de mesures.</p>
+                        <a asp-controller="Estacions"
+                           asp-action="Index"
+                           class="btn btn-dark mt-3"
+                           style="background:rgba(255,255,255,0.1);border:1.5px solid rgba(137,196,232,0.3);color:var(--water-foam);backdrop-filter:blur(4px);">
+                            Veure estacions →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </div>
-<ul>
-    <li>
-        <a asp-controller="Dashboard" asp-action="Index">Dashboard</a>
-    </li>
-    <li>
-        <a asp-controller="Estacions" asp-action="Index">Estacio</a>
-    </li>
-    <li>
-        Estacio i dia
-    </li>
-    <li>
-        Estacio i mes/any
-    </li>
-</ul>

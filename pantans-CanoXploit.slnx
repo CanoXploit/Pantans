@@ -1,2 +1,5 @@
 <Solution>
+  <Project Path="EmbassamentsDB/EmbassamentsDB.csproj" />
+  <Project Path="Implementacio/Implementacio.csproj" />
+  <Project Path="MVCEmbassaments/MVCEmbassaments.csproj" />
 </Solution>

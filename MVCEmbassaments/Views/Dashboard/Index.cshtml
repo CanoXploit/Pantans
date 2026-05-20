@@ -1,24 +1,52 @@
 @model MVCEmbassaments.Models.DashboardViewModel
+
 @{
     ViewData["Title"] = "Dashboard";
 }
 
-<h1>Dashboard</h1>
+<div class="page-wrapper">
 
-<hr />
+    <div class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Resum global de l'estat dels embassaments</p>
+    </div>
 
-<div>
-    <h3>Total volum d'aigua</h3>
-    <p>@Model.TotalVolum</p>
-</div>
+    <div class="row g-4 mb-5">
 
-<div>
-    <h3>% Percentatge volum embassat</h3>
-    <p>@Model.PercentatgeMitja %</p>
-</div>
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-label">Volum total embassat</div>
+                <div class="stat-value">
+                    @Model.TotalVolum
+                </div>
+            </div>
+        </div>
 
-<div>
-    <a asp-controller="Estacions" asp-action="Index">
-        Anar al llistat d'estacions
-    </a>
+        <div class="col-md-6">
+            <div class="stat-card">
+                <div class="stat-label">Percentatge mitjà</div>
+                <div class="stat-value">
+                    @Model.PercentatgeMitja
+                    <span class="stat-unit">%</span>
+                </div>
+                <div class="pct-bar-wrapper" style="margin-top:1.25rem;">
+                    <div class="pct-bar-bg">
+                        <div class="pct-bar-fill"
+                             style="width: @(Model.PercentatgeMitja)%">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="back-link-wrapper">
+        <a asp-controller="Estacions"
+           asp-action="Index"
+           class="btn btn-secondary">
+            ← Tornar a estacions
+        </a>
+    </div>
+
 </div>

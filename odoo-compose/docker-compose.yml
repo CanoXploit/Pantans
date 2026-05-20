@@ -1,0 +1,54 @@
+services:
+
+  db:
+    image: postgres:15
+    container_name: db
+
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+
+    volumes:
+      - cano_db:/var/lib/postgresql/data
+
+    networks:
+      - jose_network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo:
+    image: odoo
+    container_name: odoo
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    ports:
+      - "8069:8069"
+
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+
+    volumes:
+      - cano_web:/var/lib/odoo
+
+    networks:
+      - jose_network
+
+networks:
+  jose_network:
+
+volumes:
+  cano_db:
+    external: true
+
+  cano_web:
+    external: true

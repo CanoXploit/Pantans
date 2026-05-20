@@ -6,5 +6,5 @@ public class DashboardViewModel
 
     public double PercentatgeMitja { get; set; }
 
-    public List<Embassament> Estacions { get; set; } = new();
+    public List<EmbassamentViewModel> Estacions { get; set; } = new();
 }

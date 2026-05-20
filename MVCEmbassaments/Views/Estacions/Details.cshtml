@@ -1,0 +1,94 @@
+@model MVCEmbassaments.Models.EstacioDetallViewModel
+
+@{
+    ViewData["Title"] = "Detalls";
+}
+
+<div class="page-wrapper">
+
+    <div class="page-header">
+        <h1 class="page-title">@Model.Estacio</h1>
+        <p class="page-subtitle">Mesures i historial de l'estació</p>
+    </div>
+
+    @if (Model.EstatActual != null)
+    {
+        <div class="card bloc-actual mb-5">
+            <div class="card-body">
+
+                <h4>Estat actual</h4>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-3">
+                        <div class="requadre-info">
+                            <strong>Data</strong>
+                            <p>@Model.EstatActual.Dia.ToShortDateString()</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="requadre-info">
+                            <strong>Volum</strong>
+                            <p>@Model.EstatActual.Volum_embassat</p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="requadre-info">
+                            <strong>Percentatge</strong>
+                            <p>@Model.EstatActual.Percentatge_volum_embassat <span style="font-size:0.85rem;opacity:0.7;">%</span></p>
+                        </div>
+                    </div>
+
+                    <div class="col-6 col-md-3">
+                        <div class="requadre-info">
+                            <strong>Nivell</strong>
+                            <p>@Model.EstatActual.Nivell_absolut</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    }
+
+    <h3 class="section-title">Històric de dades</h3>
+
+    <div style="overflow-x:auto;border-radius:var(--radius-lg);">
+        <table class="table taula-historic mb-0">
+
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Volum embassat</th>
+                    <th>Percentatge</th>
+                    <th>Nivell absolut</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var registre in Model.Medicions)
+                {
+                    <tr>
+                        <td>@registre.Dia.ToShortDateString()</td>
+                        <td>@registre.Volum_embassat</td>
+                        <td>@registre.Percentatge_volum_embassat %</td>
+                        <td>@registre.Nivell_absolut</td>
+                    </tr>
+                }
+            </tbody>
+
+        </table>
+    </div>
+
+    <div class="back-link-wrapper">
+        <a asp-controller="Estacions"
+           asp-action="Index"
+           class="btn btn-secondary">
+            ← Tornar a estacions
+        </a>
+    </div>
+
+</div>
