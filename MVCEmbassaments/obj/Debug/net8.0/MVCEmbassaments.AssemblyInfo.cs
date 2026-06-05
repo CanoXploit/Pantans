@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MVCEmbassaments")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b3a746f1bb332bd3786b1be77e5d7cda6145e5d8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+331e47150c35906466e7c317e55bedc66b74b34f")]
 [assembly: System.Reflection.AssemblyProductAttribute("MVCEmbassaments")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MVCEmbassaments")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
